@@ -10,8 +10,17 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
-const JOKE =
-  "Our Wi-Fi password is taped under the router, so the only guests who can't get in are the ones too polite to flip it over.";
+// The joke in two named parts, joined into the final line.
+// SETUP states the absurd fact; TURN flips the premise — the guests
+// who are locked out aren't the uninvited ones, they're the polite
+// ones. That reversal (politeness, not access, is the barrier) is
+// what makes it a punchline instead of a plain observation.
+const SETUP =
+  "Our Wi-Fi password is taped under the router,";
+const TURN =
+  "so the only guests who can't get in are the ones too polite to flip it over.";
+
+const JOKE = `${SETUP} ${TURN}`;
 
 function outputDir(): string {
   const fromEnv = process.env.MAKEFUN_OUTPUT_DIR;
